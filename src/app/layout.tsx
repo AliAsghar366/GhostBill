@@ -14,6 +14,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: { default: "GhostBill — find the subscriptions quietly draining your money", template: "%s · GhostBill" },
+  openGraph: { title: "GhostBill", description: "Find the subscriptions quietly draining your money.", images: [{ url: "/og.png", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
   description: "Upload a bank or card CSV, uncover recurring charges, spot possible price increases, and get cancellation help.",
 };
 

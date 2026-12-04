@@ -14,6 +14,8 @@ describe("normalizeMerchant", () => {
     expect(normalizeMerchant("PULSEFIT GYM #4001")).toBe("PULSEFIT GYM");
     expect(normalizeMerchant("AMAZON PRIME*2K4X9")).toBe("AMAZON PRIME");
     expect(normalizeMerchant("PAYPAL *SPOTIFY")).toBe("SPOTIFY");
+    expect(normalizeMerchant("CITY POWER & LIGHT")).toBe("CITY POWER & LIGHT");
+    expect(normalizeMerchant("ACME DEPOSIT &")).toBe("ACME DEPOSIT");
     expect(normalizeMerchant("NETFLIX")).not.toBe(normalizeMerchant("NETFLOW"));
   });
 });

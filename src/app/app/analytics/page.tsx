@@ -2,6 +2,7 @@ import { getContext, getSubscriptions } from "@/lib/server/queries";
 import { totalsByCurrency } from "@/lib/summary";
 import { fmtMoney } from "@/lib/money";
 import { Card, EmptyState, PageHeader } from "@/components/ui";
+import { Photo } from "@/components/Photo";
 import Link from "next/link";
 
 export const metadata = { title: "Savings" };
@@ -24,11 +25,12 @@ export default async function Page() {
   const max = Math.max(1, ...series.map(([, v]) => v));
   const p = totals[0];
 
-  if (!subs.length) return (<><PageHeader title="Savings" /><EmptyState title="No data yet" body="Upload a statement to see recurring spend and potential savings." action={<Link href="/app/upload" className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-[#0b1020]">Upload a statement</Link>} /></>);
+  if (!subs.length) return (<><PageHeader title="Savings" /><EmptyState photo="savings-growth" title="No data yet" body="Upload a statement to see recurring spend and potential savings." action={<Link href="/app/upload" className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-[#0b1020]">Upload a statement</Link>} /></>);
 
   return (
     <>
       <PageHeader title="Savings" subtitle="Potential savings are estimates. Only cancellations you confirm count as savings." />
+      <Photo name="savings-growth" className="mb-5 h-32 sm:h-40" sizes="(min-width: 1024px) 70vw, 100vw"><p className="text-sm font-medium">Only confirmed cancellations count as savings.</p></Photo>
       <div className="grid gap-4 sm:grid-cols-2">
         <Card><p className="text-sm text-muted">Potential savings / year ({p.currency})</p><p className="text-3xl font-semibold">{fmtMoney(p.potential, p.currency)}</p><p className="mt-1 text-xs text-muted">If every active detected subscription were cancelled. Not a promise.</p></Card>
         <Card><p className="text-sm text-muted">Confirmed savings / year ({p.currency})</p><p className="text-3xl font-semibold text-positive">{fmtMoney(p.confirmed, p.currency)}</p><p className="mt-1 text-xs text-muted">{confirmed.length} cancellation(s) you confirmed.</p></Card>

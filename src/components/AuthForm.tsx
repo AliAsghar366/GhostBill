@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Ghost } from "lucide-react";
+import { Logo, Photo } from "@/components/Photo";
 import { createClient } from "@/lib/supabase/client";
 import { Button, Field, inputCls } from "@/components/ui";
 
@@ -52,9 +52,15 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
   const isLogin = mode === "login";
   return (
-    <main className="grid min-h-screen place-items-center px-4">
-      <div className="w-full max-w-sm">
-        <Link href="/" className="mb-6 flex items-center justify-center gap-2 text-lg font-semibold"><Ghost className="size-5 text-accent" aria-hidden />GhostBill</Link>
+    <main className="grid min-h-screen lg:grid-cols-2">
+      <div className="hidden p-6 lg:block">
+        <Photo name="card-laptop" priority className="h-full min-h-[480px]" sizes="50vw">
+          <h2 className="text-3xl font-semibold">Find the subscriptions quietly draining your money.</h2>
+          <p className="mt-2 max-w-md text-sm text-muted">Upload a statement, see the evidence, and get cancellation drafts you control.</p>
+        </Photo>
+      </div>
+      <div className="grid place-items-center px-4 py-10"><div className="w-full max-w-sm">
+        <Link href="/" className="mb-6 flex items-center justify-center gap-2 text-lg font-semibold"><Logo size={28} />GhostBill</Link>
         <form onSubmit={submit} noValidate className="space-y-4 rounded-xl border border-line bg-card p-6">
           <h1 className="text-xl font-semibold">{isLogin ? "Sign in" : "Create your account"}</h1>
           <Field label="Email" htmlFor="email" error={fieldErr.email}>
@@ -71,7 +77,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         <p className="mt-4 text-center text-sm text-muted">
           {isLogin ? <>New here? <Link className="underline" href="/signup">Create an account</Link></> : <>Already have an account? <Link className="underline" href="/login">Sign in</Link></>}
         </p>
-      </div>
+      </div></div>
     </main>
   );
 }

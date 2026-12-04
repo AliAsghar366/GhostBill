@@ -2,8 +2,10 @@
 import { createContext, useCallback, useContext, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { AlertTriangle, CheckCircle2, CircleHelp, Loader2, X, XCircle } from "lucide-react";
 import type { Confidence } from "@/lib/types";
+import { Photo, type PhotoName } from "@/components/Photo";
 
-export function cx(...c: (string | false | null | undefined)[]) { return c.filter(Boolean).join(" "); }
+import { cx } from "@/lib/cx";
+export { cx };
 
 type BtnProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "secondary" | "danger" | "ghost"; loading?: boolean };
 export function Button({ variant = "primary", loading, className, children, disabled, ...p }: BtnProps) {
@@ -69,12 +71,15 @@ export function Badge({ children, tone = "muted" }: { children: ReactNode; tone?
   return <span className={cx("inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap", t)}>{children}</span>;
 }
 
-export function EmptyState({ title, body, action }: { title: string; body: string; action?: ReactNode }) {
+export function EmptyState({ title, body, action, photo }: { title: string; body: string; action?: ReactNode; photo?: PhotoName }) {
   return (
-    <div className="rounded-xl border border-dashed border-line px-6 py-12 text-center">
+    <div className="overflow-hidden rounded-xl border border-dashed border-line text-center">
+      {photo && <Photo name={photo} className="h-40 rounded-none border-0 sm:h-52" sizes="(min-width: 1024px) 70vw, 100vw" />}
+      <div className="px-6 py-10">
       <h2 className="text-lg font-semibold">{title}</h2>
       <p className="mx-auto mt-1 max-w-md text-sm text-muted">{body}</p>
       {action && <div className="mt-4 flex justify-center">{action}</div>}
+      </div>
     </div>
   );
 }

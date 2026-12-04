@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { FileUp, Radar, Eye, MailX, PiggyBank, ShieldCheck, Ghost } from "lucide-react";
+import { FileUp, Radar, Eye, MailX, PiggyBank, ShieldCheck } from "lucide-react";
+import { Logo, Photo, type PhotoName } from "@/components/Photo";
 
 const steps = [
   { Icon: FileUp, t: "Upload", d: "Drop in a CSV export from your bank or card. No bank login required." },
@@ -13,7 +14,7 @@ export default function Landing() {
   return (
     <div className="min-h-screen">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
-        <Link href="/" className="flex items-center gap-2 text-lg font-semibold"><Ghost className="size-5 text-accent" aria-hidden />GhostBill</Link>
+        <Link href="/" className="flex items-center gap-2 text-lg font-semibold"><Logo size={28} />GhostBill</Link>
         <nav className="flex items-center gap-3 text-sm">
           <Link href="/login" className="rounded-lg px-3 py-2 text-muted hover:text-ink">Sign in</Link>
           <Link href="/signup" className="rounded-lg bg-accent px-4 py-2 font-semibold text-[#0b1020]">Create account</Link>
@@ -32,6 +33,8 @@ export default function Landing() {
             <p className="mt-4 text-sm text-muted">GhostBill analyzes CSV files you upload. It does not connect to your bank. Detected recurring charges are patterns and estimates, not guaranteed subscription records.</p>
           </div>
 
+          <div className="space-y-4">
+          <Photo name="card-laptop" priority className="hidden h-44 md:block" sizes="(min-width: 768px) 45vw, 0px"><p className="text-sm font-medium">Every online charge, in one place.</p></Photo>
           <div className="rounded-2xl border border-line bg-surface p-5" aria-label="Sample product preview (demo data)">
             <p className="mb-3 text-xs uppercase tracking-wide text-muted">Sample preview — demo data</p>
             <div className="grid grid-cols-2 gap-3">
@@ -43,6 +46,7 @@ export default function Landing() {
                 <li key={r[0]} className="flex items-center justify-between gap-2 p-3"><span>{r[0]}<span className="block text-xs text-muted">{r[1]} · {r[3]}</span></span><span className="font-medium">{r[2]}</span></li>
               ))}
             </ul>
+          </div>
           </div>
         </section>
 
@@ -61,8 +65,11 @@ export default function Landing() {
 
         <section className="mx-auto max-w-6xl px-5 py-12">
           <div className="grid gap-4 md:grid-cols-3">
-            {[["Evidence, not guesses", "Every detection lists the matched dates, amounts and cadence. Ambiguous patterns are labelled Needs Review."], ["Cautious price alerts", "We say “possible price increase”. Tax, currency, usage and plan changes can all explain a higher charge."], ["You stay in control", "Drafts are editable text. GhostBill never sends email or cancels anything for you."]].map(([t, d]) => (
-              <div key={t} className="rounded-xl border border-line bg-card p-5"><h3 className="font-semibold">{t}</h3><p className="mt-1 text-sm text-muted">{d}</p></div>
+            {([["statement-review", "Evidence, not guesses", "Every detection lists the matched dates, amounts and cadence. Ambiguous patterns are labelled Needs Review."], ["analytics-laptop", "Cautious price alerts", "We say “possible price increase”. Tax, currency, usage and plan changes can all explain a higher charge."], ["signing-papers", "You stay in control", "Drafts are editable text. GhostBill never sends email or cancels anything for you."]] as [PhotoName, string, string][]).map(([img, t, d]) => (
+              <div key={t} className="overflow-hidden rounded-xl border border-line bg-card">
+                <Photo name={img} className="h-40 rounded-none border-0" sizes="(min-width: 768px) 33vw, 100vw" />
+                <div className="p-5"><h3 className="font-semibold">{t}</h3><p className="mt-1 text-sm text-muted">{d}</p></div>
+              </div>
             ))}
           </div>
         </section>
@@ -76,10 +83,17 @@ export default function Landing() {
             </div>
           </div>
         </section>
+        <section className="mx-auto max-w-6xl px-5 py-12">
+          <Photo name="savings-growth" className="h-72 md:h-80" sizes="100vw">
+            <h2 className="text-2xl font-semibold md:text-3xl">Stop paying for what you forgot you had.</h2>
+            <p className="mt-2 max-w-xl text-sm text-muted">Savings only count once you confirm a cancellation — no inflated promises.</p>
+            <div className="mt-4"><Link href="/signup" className="inline-block rounded-lg bg-accent px-6 py-3 font-semibold text-[#0b1020]">Scan My Statement</Link></div>
+          </Photo>
+        </section>
       </main>
 
       <footer className="mx-auto max-w-6xl border-t border-line px-5 py-8 text-sm text-muted">
-        <p>© GhostBill · Built for the Kiroween hackathon. Demo data is fictional.</p>
+        <p>© GhostBill · Built for the Kiroween hackathon. Demo data is fictional. Photos from Unsplash.</p>
       </footer>
     </div>
   );

@@ -26,7 +26,7 @@ export function SubscriptionList({ subs }: { subs: SubRow[] }) {
     return [...l].sort((a, b) => sort === "name" ? a.display_name.localeCompare(b.display_name) : sort === "recent" ? b.last_seen.localeCompare(a.last_seen) : Number(b.annualized_cost) - Number(a.annualized_cost));
   }, [subs, q, conf, cad, show, sort]);
 
-  if (!subs.length) return <EmptyState title="No subscriptions detected yet" body="Upload a statement and GhostBill will look for repeating charges." action={<Link href="/app/upload" className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-[#0b1020]">Upload a statement</Link>} />;
+  if (!subs.length) return <EmptyState photo="phone-payment" title="No subscriptions detected yet" body="Upload a statement and GhostBill will look for repeating charges." action={<Link href="/app/upload" className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-[#0b1020]">Upload a statement</Link>} />;
 
   const sel = (label: string, v: string, set: (v: string) => void, opts: [string, string][]) => (
     <label className="text-xs text-muted">{label}

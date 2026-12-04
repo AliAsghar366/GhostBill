@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BarChart3, Bell, Ghost, LayoutDashboard, LogOut, Repeat, Settings, Upload } from "lucide-react";
+import { BarChart3, Bell, LayoutDashboard, LogOut, Repeat, Settings, Upload } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { cx, ToastProvider } from "@/components/ui";
+import { Logo } from "@/components/Photo";
 
 const NAV = [
   { href: "/app", label: "Dashboard", Icon: LayoutDashboard, exact: true },
@@ -27,7 +28,7 @@ export function AppShell({ email, alertCount, children }: { email: string; alert
     <ToastProvider>
       <div className="min-h-screen md:grid md:grid-cols-[240px_1fr]">
         <aside className="hidden border-r border-line bg-surface p-4 md:flex md:flex-col" aria-label="Sidebar">
-          <Link href="/app" className="mb-6 flex items-center gap-2 px-2 text-lg font-semibold"><Ghost className="size-5 text-accent" aria-hidden />GhostBill</Link>
+          <Link href="/app" className="mb-6 flex items-center gap-2 px-2 text-lg font-semibold"><Logo size={24} />GhostBill</Link>
           <nav className="flex-1 space-y-1">
             {NAV.map((n) => (
               <Link key={n.href} href={n.href} aria-current={active(n) ? "page" : undefined}
@@ -45,7 +46,7 @@ export function AppShell({ email, alertCount, children }: { email: string; alert
 
         <div className="flex min-w-0 flex-col">
           <header className="flex items-center justify-between border-b border-line bg-surface px-4 py-3 md:hidden">
-            <Link href="/app" className="flex items-center gap-2 font-semibold"><Ghost className="size-5 text-accent" aria-hidden />GhostBill</Link>
+            <Link href="/app" className="flex items-center gap-2 font-semibold"><Logo size={24} />GhostBill</Link>
             <button onClick={signOut} className="flex items-center gap-1 text-sm text-muted"><LogOut className="size-4" aria-hidden />Sign out</button>
           </header>
           <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 pb-24 md:px-8 md:py-8 md:pb-8">{children}</main>

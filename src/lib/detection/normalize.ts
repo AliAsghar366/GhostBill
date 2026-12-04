@@ -19,13 +19,17 @@ export function normalizeMerchant(raw: string): string {
     .split(/[\s,]+/)
     .filter(Boolean);
   const kept: string[] = [];
+  let words = 0;
   for (const t of tokens) {
     // Stop at reference numbers, phone numbers, dates and masked card numbers.
     if (/\d/.test(t) && kept.length > 0) break;
     if (/^#|^X{2,}/.test(t)) break;
     kept.push(t.replace(/[^A-Z0-9.&'/-]/g, ""));
-    if (kept.length >= 3) break;
+    // "&" / "AND" join words and don't count toward the 3-word cap ("CITY POWER & LIGHT").
+    if (t !== "&" && t !== "AND") words++;
+    if (words >= 3) break;
   }
+  while (kept.length && (kept[kept.length - 1] === "&" || kept[kept.length - 1] === "AND")) kept.pop();
   const key = kept.filter(Boolean).join(" ").replace(/\.$/, "").trim();
   return key || raw.trim().toUpperCase().slice(0, 40);
 }
