@@ -14,8 +14,8 @@ export function PriceHistoryChart({ points, currency }: { points: { date: string
     <figure>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Charge amounts from ${fmtDate(first.date)} (${fmtMoney(first.amount, currency)}) to ${fmtDate(last.date)} (${fmtMoney(last.amount, currency)})`} className="w-full">
         <line x1={P} x2={W - P} y1={H - P} y2={H - P} stroke="#293449" />
-        <path d={d} fill="none" stroke="#8b7cff" strokeWidth="2" />
-        {points.map((p, i) => <circle key={i} cx={x(i)} cy={y(p.amount)} r="3.5" fill="#8b7cff"><title>{`${fmtDate(p.date)}: ${fmtMoney(p.amount, currency)}`}</title></circle>)}
+        <path d={d} fill="none" stroke="#ff9900" strokeWidth="2" />
+        {points.map((p, i) => <circle key={i} cx={x(i)} cy={y(p.amount)} r="3.5" fill="#ff9900"><title>{`${fmtDate(p.date)}: ${fmtMoney(p.amount, currency)}`}</title></circle>)}
         <text x={P} y={12} fill="#94a3b8" fontSize="11">{fmtMoney(max, currency)}</text>
         <text x={P} y={H - 8} fill="#94a3b8" fontSize="11">{fmtMoney(min, currency)}</text>
       </svg>

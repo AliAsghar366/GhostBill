@@ -93,7 +93,7 @@ export function UploadFlow({ defaultCurrency }: { defaultCurrency: string }) {
         </ul>
         {result.warnings && result.warnings.length > 0 && <ul className="list-disc space-y-1 pl-5 text-sm text-warning">{result.warnings.map((w) => <li key={w}>{w}</li>)}</ul>}
         {result.skipped && result.skipped.length > 0 && <details className="text-sm text-muted"><summary className="cursor-pointer">Skipped rows ({result.skipped.length}{result.skipped.length >= 20 ? "+" : ""})</summary><ul className="mt-2 list-disc pl-5">{result.skipped.map((s) => <li key={s.row}>Row {s.row}: {s.reason}</li>)}</ul></details>}
-        <div className="flex flex-wrap gap-2"><Link href="/app" className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-[#0b1020]">Go to dashboard</Link><Link href="/app/subscriptions" className="rounded-lg border border-line px-4 py-2 text-sm hover:border-accent">View subscriptions</Link><Button variant="ghost" onClick={reset}>Upload another</Button></div>
+        <div className="flex flex-wrap gap-2"><Link href="/app" className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-[#151d29]">Go to dashboard</Link><Link href="/app/subscriptions" className="rounded-lg border border-line px-4 py-2 text-sm hover:border-accent">View subscriptions</Link><Button variant="ghost" onClick={reset}>Upload another</Button></div>
       </Card>
     );
   }

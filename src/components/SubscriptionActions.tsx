@@ -16,7 +16,7 @@ export function SubscriptionActions({ id, status, cancellation }: { id: string; 
   }
   return (
     <div className="flex flex-wrap gap-2">
-      <Link href={`/app/cancellation/${id}`} className="inline-flex min-h-10 items-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-[#0b1020]">Cancellation assistant</Link>
+      <Link href={`/app/cancellation/${id}`} className="inline-flex min-h-10 items-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-[#151d29]">Cancellation assistant</Link>
       {status === "needs_review" && <Button variant="secondary" loading={busy === "a"} onClick={() => patch({ status: "active" }, "Marked as a real subscription.", "a")}>This is a subscription</Button>}
       {status !== "dismissed" ? <Button variant="secondary" loading={busy === "d"} onClick={() => patch({ status: "dismissed" }, "Dismissed. It won't count in your totals.", "d")}>Not a subscription — dismiss</Button>
         : <Button variant="secondary" loading={busy === "r"} onClick={() => patch({ status: "active" }, "Restored.", "r")}>Restore</Button>}

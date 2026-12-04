@@ -17,7 +17,7 @@ export default function Landing() {
         <Link href="/" className="flex items-center gap-2 text-lg font-semibold"><Logo size={28} />GhostBill</Link>
         <nav className="flex items-center gap-3 text-sm">
           <Link href="/login" className="rounded-lg px-3 py-2 text-muted hover:text-ink">Sign in</Link>
-          <Link href="/signup" className="rounded-lg bg-accent px-4 py-2 font-semibold text-[#0b1020]">Create account</Link>
+          <Link href="/signup" className="rounded-lg bg-accent px-4 py-2 font-semibold text-[#151d29]">Create account</Link>
         </nav>
       </header>
 
@@ -27,7 +27,7 @@ export default function Landing() {
             <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">Find the subscriptions quietly draining your money.</h1>
             <p className="mt-5 text-lg text-muted">Upload a statement, uncover recurring charges, spot possible price hikes, and get cancellation help.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/signup" className="rounded-lg bg-accent px-6 py-3 font-semibold text-[#0b1020]">Scan My Statement</Link>
+              <Link href="/signup" className="rounded-lg bg-accent px-6 py-3 font-semibold text-[#151d29]">Scan My Statement</Link>
               <a href="#how" className="rounded-lg border border-line px-6 py-3 hover:border-accent">See How It Works</a>
             </div>
             <p className="mt-4 text-sm text-muted">GhostBill analyzes CSV files you upload. It does not connect to your bank. Detected recurring charges are patterns and estimates, not guaranteed subscription records.</p>
@@ -87,7 +87,7 @@ export default function Landing() {
           <Photo name="savings-growth" className="h-72 md:h-80" sizes="100vw">
             <h2 className="text-2xl font-semibold md:text-3xl">Stop paying for what you forgot you had.</h2>
             <p className="mt-2 max-w-xl text-sm text-muted">Savings only count once you confirm a cancellation — no inflated promises.</p>
-            <div className="mt-4"><Link href="/signup" className="inline-block rounded-lg bg-accent px-6 py-3 font-semibold text-[#0b1020]">Scan My Statement</Link></div>
+            <div className="mt-4"><Link href="/signup" className="inline-block rounded-lg bg-accent px-6 py-3 font-semibold text-[#151d29]">Scan My Statement</Link></div>
           </Photo>
         </section>
       </main>

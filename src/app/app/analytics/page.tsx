@@ -25,7 +25,7 @@ export default async function Page() {
   const max = Math.max(1, ...series.map(([, v]) => v));
   const p = totals[0];
 
-  if (!subs.length) return (<><PageHeader title="Savings" /><EmptyState photo="savings-growth" title="No data yet" body="Upload a statement to see recurring spend and potential savings." action={<Link href="/app/upload" className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-[#0b1020]">Upload a statement</Link>} /></>);
+  if (!subs.length) return (<><PageHeader title="Savings" /><EmptyState photo="savings-growth" title="No data yet" body="Upload a statement to see recurring spend and potential savings." action={<Link href="/app/upload" className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-[#151d29]">Upload a statement</Link>} /></>);
 
   return (
     <>

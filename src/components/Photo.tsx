@@ -8,7 +8,7 @@ export function Photo({ name, className, priority, sizes = "(min-width: 1024px) 
   return (
     <div className={cx("relative overflow-hidden rounded-xl border border-line bg-surface", className)}>
       <Image src={`/images/${name}.jpg`} alt="" fill sizes={sizes} priority={priority} className="object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0b1020] via-[#0b1020]/55 to-[#0b1020]/10" aria-hidden />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#151d29] via-[#151d29]/55 to-[#151d29]/10" aria-hidden />
       {children && <div className="relative z-10 flex h-full flex-col justify-end p-5 sm:p-6">{children}</div>}
     </div>
   );

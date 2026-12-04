@@ -10,7 +10,7 @@ export { cx };
 type BtnProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "secondary" | "danger" | "ghost"; loading?: boolean };
 export function Button({ variant = "primary", loading, className, children, disabled, ...p }: BtnProps) {
   const v = {
-    primary: "bg-accent text-[#0b1020] hover:brightness-110 font-semibold",
+    primary: "bg-accent text-[#151d29] hover:brightness-110 font-semibold",
     secondary: "bg-card border border-line text-ink hover:border-accent",
     danger: "bg-danger/15 border border-danger/60 text-danger hover:bg-danger/25",
     ghost: "text-muted hover:text-ink hover:bg-card",

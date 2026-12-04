@@ -15,7 +15,7 @@ export default async function Dashboard() {
     return (
       <>
         <PageHeader title="Welcome to GhostBill" subtitle="Upload a bank or card CSV to find recurring charges." />
-        <EmptyState photo="statement-review" title="Nothing here yet" body="Upload a statement CSV — or try the built-in fictional sample — to see recurring spend, price alerts and cancellation drafts." action={<Link href="/app/upload" className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-[#0b1020]">Scan my statement</Link>} />
+        <EmptyState photo="statement-review" title="Nothing here yet" body="Upload a statement CSV — or try the built-in fictional sample — to see recurring spend, price alerts and cancellation drafts." action={<Link href="/app/upload" className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-[#151d29]">Scan my statement</Link>} />
       </>
     );
   }
