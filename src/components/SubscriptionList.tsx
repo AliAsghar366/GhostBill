@@ -1,4 +1,5 @@
 "use client";
+import { CANCEL_LABEL } from "@/lib/labels";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
@@ -8,7 +9,6 @@ import { fmtDate } from "@/lib/money";
 import { Badge, ConfidenceBadge, EmptyState, inputCls } from "@/components/ui";
 
 const CAD: Record<string, string> = { weekly: "Weekly", monthly: "Monthly", quarterly: "Quarterly", annual: "Annual" };
-export const CANCEL_LABEL: Record<string, string> = { not_started: "Not started", draft_ready: "Draft ready", sent_by_user: "Sent by you", cancellation_confirmed: "Cancellation confirmed" };
 
 export function SubscriptionList({ subs }: { subs: SubRow[] }) {
   const [q, setQ] = useState("");

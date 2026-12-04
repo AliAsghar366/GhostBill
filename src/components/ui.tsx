@@ -35,7 +35,7 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
         <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
         {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
       </div>
-      {actions}
+      {actions && <div className="max-w-full">{actions}</div>}
     </div>
   );
 }
@@ -68,7 +68,7 @@ export function ConfidenceBadge({ level }: { level: Confidence }) {
 
 export function Badge({ children, tone = "muted" }: { children: ReactNode; tone?: "muted" | "positive" | "warning" | "danger" | "accent" }) {
   const t = { muted: "text-muted border-line", positive: "text-positive border-positive/40 bg-positive/10", warning: "text-warning border-warning/40 bg-warning/10", danger: "text-danger border-danger/40 bg-danger/10", accent: "text-accent border-accent/40 bg-accent/10" }[tone];
-  return <span className={cx("inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap", t)}>{children}</span>;
+  return <span className={cx("inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap", t)}>{children}</span>;
 }
 
 export function EmptyState({ title, body, action, photo }: { title: string; body: string; action?: ReactNode; photo?: PhotoName }) {

@@ -42,7 +42,7 @@ export default async function Page() {
         {series.length === 0 ? <p className="text-sm text-muted">No recurring charges in {currency}.</p> : (
           <>
             <div className="mt-4 flex h-40 items-end gap-2" role="img" aria-label={`Bar chart of monthly recurring charges in ${currency}. Table below has the same data.`}>
-              {series.map(([m, v]) => <div key={m} className="flex flex-1 flex-col items-center justify-end gap-1"><div className="w-full rounded-t bg-accent" style={{ height: `${Math.max(4, (v / max) * 100)}%` }} title={`${m}: ${fmtMoney(v, currency)}`} /><span className="text-[10px] text-muted">{m.slice(2)}</span></div>)}
+              {series.map(([m, v]) => <div key={m} className="flex h-full flex-1 flex-col items-center justify-end gap-1"><div className="w-full rounded-t bg-accent" style={{ height: `${Math.max(4, (v / max) * 100)}%` }} title={`${m}: ${fmtMoney(v, currency)}`} /><span className="text-[10px] text-muted">{m.slice(2)}</span></div>)}
             </div>
             <table className="mt-4 w-full text-sm"><caption className="sr-only">Monthly recurring charges</caption><thead><tr className="text-left text-muted"><th scope="col" className="py-1 font-medium">Month</th><th scope="col" className="py-1 text-right font-medium">Recurring charges</th></tr></thead>
               <tbody>{series.map(([m, v]) => <tr key={m} className="border-t border-line/50"><td className="py-1">{m}</td><td className="py-1 text-right">{fmtMoney(v, currency)}</td></tr>)}</tbody></table>

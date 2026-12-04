@@ -7,7 +7,7 @@ import { fmtDate, fmtMoney, fmtPct } from "@/lib/money";
 import { Badge, Card, ConfidenceBadge, PageHeader } from "@/components/ui";
 import { SubscriptionActions } from "@/components/SubscriptionActions";
 import { PriceHistoryChart } from "@/components/PriceHistoryChart";
-import { CANCEL_LABEL } from "@/components/SubscriptionList";
+import { CANCEL_LABEL } from "@/lib/labels";
 
 export const metadata = { title: "Subscription" };
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
