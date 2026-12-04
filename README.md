@@ -35,3 +35,15 @@ Auth: add the site URL(s) and `<site>/auth/callback` to Supabase → Authenticat
 
 ## Limits / non-goals
 No bank connection, no sending email, no automatic cancellation; savings count only after the user confirms a cancellation; recurring detections are estimates.
+
+## Kiro workspace
+
+The `.kiro/` folder holds the project's Kiro configuration:
+
+- `steering/` product rules, tech conventions, structure and testing guidance (the first three always included, `testing.md` only when `src/lib` or `tests` files are in play)
+- `specs/recurring-detection/` and `specs/privacy-and-data-control/` requirements (EARS-style), design and tasks
+- `hooks/` run the tests when logic changes, and check migrations for RLS
+- `settings/mcp.json` Supabase and Vercel MCP servers (sign in when Kiro prompts; no secrets are stored here)
+- Property-based tests (fast-check) in `tests/properties.test.ts` implement the correctness properties named in the recurring-detection design. Run everything with `npm test`.
+
+Note: this configuration was written to be compatible with Kiro's file formats. The application itself was originally built with Claude Code, not inside Kiro.

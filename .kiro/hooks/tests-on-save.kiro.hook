@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Run tests after logic changes",
+  "description": "When detection, CSV or draft logic changes, run the unit and property-based tests.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/lib/**/*.ts", "tests/**/*.ts"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A file in src/lib or tests changed. Run `npm test`. If a property-based test fails, report the shrunk counter-example and decide whether the code or the spec in .kiro/specs is wrong before changing anything."
+  }
+}

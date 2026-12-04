@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "RLS guard for migrations",
+  "description": "Make sure every new table has RLS and owner-only policies.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["supabase/migrations/*.sql"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A Supabase migration changed. Check that every new table enables row level security, has owner-only policies using (select auth.uid()), checks parent ownership on child inserts, and has a rollback note in supabase/ROLLBACK.md. Also confirm no service-role key is referenced anywhere."
+  }
+}
